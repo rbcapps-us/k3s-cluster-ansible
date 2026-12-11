@@ -1,5 +1,5 @@
 - name: "Run Mittwald Kubernetes Replicator installation tasks"
-  when: mittwald_kubernetes_replicator_install
+  when: install_mittwald_kubernetes_replicator
   run_once: true
   become: true
   become_user: "{{ kube_api_user }}"

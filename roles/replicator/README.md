@@ -9,7 +9,7 @@ RoleBindings across namespaces. See [defaults](defaults/main.yml) and
 
 | Variable | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `mittwald_kubernetes_replicator_install` | bool | `true` | Skip all installation tasks when false. |
+| `install_mittwald_kubernetes_replicator` | bool | `true` | Skip all installation tasks when false. |
 | `mittwald_kubernetes_replicator_helm_chart_version` | str | (see defaults/main.yml) | Replicator chart version. |
 | `mittwald_kubernetes_replicator_helm_extra_args` | list of str | (see defaults/main.yml) | Arguments passed to Helm. |
 
