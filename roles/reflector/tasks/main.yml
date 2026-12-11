@@ -1,4 +1,5 @@
 - name: "Run Emberstack Kubernetes Secrets Reflector installation tasks"
+  when: emberstack_kubernetes_secrets_reflector_install
   run_once: true
   become: true
   become_user: "{{ kube_api_user }}"

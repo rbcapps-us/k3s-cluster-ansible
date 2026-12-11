@@ -8,6 +8,7 @@ kube_api_group_id: 2121
 
 install_cni_plugins: true
 install_multus_cni: true
+emberstack_kubernetes_secrets_reflector_install: false
 
 longhorn_ingress_enabled: true
 longhorn_ui_credentials:
