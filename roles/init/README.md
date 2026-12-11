@@ -25,6 +25,7 @@ See [defaults](defaults/main.yml) and [argument specifications](meta/argument_sp
 | `install_multus_cni` | bool | (see defaults/main.yml) | Enable Multus; requires `install_cni_plugins`. |
 | `install_whereabouts_ipam_plugin` | bool | (see defaults/main.yml) | Enable Whereabouts IPAM. |
 | `install_emberstack_kubernetes_secrets_reflector` | bool | (see defaults/main.yml) | Enable Reflector. |
+| `install_mittwald_kubernetes_replicator` | bool | (see defaults/main.yml) | Enable Kubernetes Replicator. |
 | `install_stakater_reloader` | bool | (see defaults/main.yml) | Enable Reloader. |
 | `install_cert_manager` | bool | (see defaults/main.yml) | Enable Cert-Manager. |
 | `install_keepalived_cluster_load_balancer` | bool | (see defaults/main.yml) | Enable Keepalived. |

@@ -28,11 +28,15 @@ Install release `cert-manager` in namespace `cert-manager`, creating the namespa
 and enabling CRDs.
 
 With a CA certificate, create a public `ca.crt` Secret in `default` annotated for
-automatic replication by [Reflector](../reflector/README.md). Replication requires
-Reflector to be installed. With the private key as well, create a TLS Secret in
-`cert-manager` and a CA ClusterIssuer. When the global TLS flag is also enabled,
-create a Certificate in `kube-system`, configure Traefik's default TLSStore, and
-write a Traefik HelmChartConfig enabling HTTPS and HTTP-to-HTTPS redirects.
+push replication to all namespaces by
+[Kubernetes Replicator](../replicator/README.md). Replication requires the
+Replicator role to trust `default` as a push source; its chart configuration
+includes this by default. This is a privileged boundary: users who can create
+objects in `default` can push annotated resources to other namespaces. With the
+private key as well, create a TLS Secret in `cert-manager` and a CA ClusterIssuer.
+When the global TLS flag is also enabled, create a Certificate in `kube-system`,
+configure Traefik's default TLSStore, and write a Traefik HelmChartConfig enabling
+HTTPS and HTTP-to-HTTPS redirects.
 
 The local manifest is applied only when `kubectl diff` returns `1`.
 `kubectl_apply_result` records the result: `0` means

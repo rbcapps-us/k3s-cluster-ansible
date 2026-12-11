@@ -1,0 +1,17 @@
+- name: "Run Mittwald Kubernetes Replicator installation tasks"
+  when: mittwald_kubernetes_replicator_install
+  run_once: true
+  become: true
+  become_user: "{{ kube_api_user }}"
+  block:
+    - name: "Install or upgrade Mittwald Kubernetes Replicator via its Helm chart"
+      ansible.builtin.include_role:
+        name: helm_chart_install_or_upgrade
+      vars:
+        helm_namespace: "default"
+        helm_release_name: "kubernetes-replicator"
+        helm_repo_name: "mittwald"
+        helm_chart_name: "kubernetes-replicator"
+        helm_chart_url: "{{ mittwald_kubernetes_replicator_helm_chart_url }}"
+        helm_chart_version: "{{ mittwald_kubernetes_replicator_helm_chart_version }}"
+        helm_args: "{{ ['--set', 'pushAllowedSourceNamespaces[0]=default'] + mittwald_kubernetes_replicator_helm_extra_args }}"

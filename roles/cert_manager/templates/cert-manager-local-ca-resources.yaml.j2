@@ -4,8 +4,7 @@ kind: Secret
 type: Opaque
 metadata:
   annotations:
-    reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
-    reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
+    replicator.v1.mittwald.de/replicate-to: ".*"
   name: {{ cert_manager_cluster_local_ca_cert_secret_name | to_yaml | trim }}
   namespace: default
 data:

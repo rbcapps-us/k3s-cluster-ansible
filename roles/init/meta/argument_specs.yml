@@ -87,7 +87,13 @@ argument_specs:
         description: "Whether to install whereabouts IPAM plugin."
         type: bool
       install_emberstack_kubernetes_secrets_reflector:
-        description: "Whether to install the Emberstack Kubernetes Secrets Reflector."
+        description: |
+          Whether to install the Emberstack Kubernetes Secrets Reflector.
+          Note that Emberstack Reflector is deprecated due to security issues.
+          Use Mittwald Kubernetes Replicator instead.
+        type: bool
+      install_mittwald_kubernetes_replicator:
+        description: "Whether to install the Mittwald Kubernetes Replicator."
         type: bool
       install_stakater_reloader:
         description: "Whether to install the Stakater Reloader."

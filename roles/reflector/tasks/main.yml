@@ -1,5 +1,5 @@
 - name: "Run Emberstack Kubernetes Secrets Reflector installation tasks"
-  when: emberstack_kubernetes_secrets_reflector_install
+  when: install_emberstack_kubernetes_secrets_reflector
   run_once: true
   become: true
   become_user: "{{ kube_api_user }}"
@@ -15,3 +15,16 @@
         helm_chart_url: "{{ emberstack_kubernetes_secrets_reflector_helm_chart_url }}"
         helm_chart_version: "{{ emberstack_kubernetes_secrets_reflector_helm_chart_version }}"
         helm_args: "{{ emberstack_kubernetes_secrets_reflector_helm_extra_args }}"
+
+- name: "Run Emberstack Kubernetes Secrets Reflector uninstallation tasks"
+  when: not install_emberstack_kubernetes_secrets_reflector
+  run_once: true
+  become: true
+  become_user: "{{ kube_api_user }}"
+  block:
+    - name: "Uninstall Emberstack Kubernetes Secrets Reflector if it is installed"
+      ansible.builtin.include_role:
+        name: helm_chart_uninstall
+      vars:
+        helm_namespace: "default"
+        helm_release_name: "reflector"

@@ -2,6 +2,9 @@ argument_specs:
   main:
     short_description: "Install or upgrade the Emberstack Kubernetes Secrets Reflector"
     options:
+      install_emberstack_kubernetes_secrets_reflector:
+        description: 'Whether to install the Emberstack Kubernetes Secrets Reflector'
+        type: bool
       emberstack_kubernetes_secrets_reflector_helm_chart_version:
         description: 'The version of the Emberstack Kubernetes Secrets Reflector helm chart to install'
         type: str

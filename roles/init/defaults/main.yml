@@ -24,6 +24,8 @@ install_whereabouts_ipam_plugin: true
 
 install_emberstack_kubernetes_secrets_reflector: true
 
+install_mittwald_kubernetes_replicator: true
+
 install_stakater_reloader: true
 
 install_cert_manager: true

@@ -1,0 +1,3 @@
+mittwald_kubernetes_replicator_install: true
+mittwald_kubernetes_replicator_helm_chart_version: "2.12.6"
+mittwald_kubernetes_replicator_helm_extra_args: []

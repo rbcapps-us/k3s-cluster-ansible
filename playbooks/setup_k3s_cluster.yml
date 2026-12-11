@@ -21,7 +21,9 @@
       when: install_whereabouts_ipam_plugin
     - role: reflector
       tags: [reflector]
-      when: install_emberstack_kubernetes_secrets_reflector
+    - role: replicator
+      tags: [replicator]
+      when: install_mittwald_kubernetes_replicator
     - role: reloader
       tags: [reloader]
       when: install_stakater_reloader

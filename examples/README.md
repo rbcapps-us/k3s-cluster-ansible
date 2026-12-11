@@ -101,11 +101,20 @@ rm -f /tmp/lhtest.yaml
 
 ## Add a Local CA and HTTPS (TLS) to the Cluster
 
-This optional setup creates a private Certificate Authority (CA), uses cert-manager to issue a shared server certificate, distributes the public CA certificate to all Kubernetes namespaces with Reflector, and enables HTTPS and HTTP-to-HTTPS redirects on the K3s Traefik ingress controller.
+This optional setup creates a private Certificate Authority (CA), uses cert-manager to issue a shared server certificate, distributes the public CA certificate to all Kubernetes namespaces with Kubernetes Replicator, and enables HTTPS and HTTP-to-HTTPS redirects on the K3s Traefik ingress controller.
 
-The `install_cert_manager` and `install_emberstack_kubernetes_secrets_reflector` options must be enabled when setting up the cluster.
+The `install_cert_manager` and `install_mittwald_kubernetes_replicator` options must be enabled when setting up the cluster.
 
-These instructions assume the default cert-manager namespace (`cert-manager`), Reflector deployment (`default/reflector`), and K3s Traefik v3 deployment (`kube-system/traefik`).  Run the cluster-side commands below on the first server:
+The Cert-Manager role annotates its public CA Secret for push replication to all
+namespaces. The Replicator role trusts `default` as a push source by default for
+this purpose. Restrict write access to `default`: anyone who can create an object
+there can push annotated resources to other namespaces.
+
+Kubernetes Replicator is also enabled by default. It has cluster-wide permissions
+to replicate Secrets, ConfigMaps, ServiceAccounts, Roles, and RoleBindings; review
+the [role security notes](../roles/replicator/README.md) before using it.
+
+These instructions assume the default cert-manager namespace (`cert-manager`), Replicator deployment (`default/kubernetes-replicator`), and K3s Traefik v3 deployment (`kube-system/traefik`). Run the cluster-side commands below on the first server:
 
 ### Create the CA Private Key and Certificate
 
@@ -142,7 +151,7 @@ Import the `k3-test-root-ca.crt` certificate into the System keychain using Keyc
 
 Restart browsers if necessary.  Some browsers, CLI tools, and language runtimes use separate trust stores and need separate configuration.
 
-For **intranet infrastructure and managed laptops**, internal IT staff need to automatically install the approved internal root CA certificate on **all internal laptops** and relevant internal clients, using MDM/configuration profiles on macOS, Group Policy on Windows, or equivalent managed trust-store policies.  Distribute only the public certificate, verify its provenance, and plan renewal, rotation, and removal centrally.  Do not deploy this lab CA organization-wide without IT approval.  Pod trust and laptop trust are separate: Reflector does not install trust on laptops.
+For **intranet infrastructure and managed laptops**, internal IT staff need to automatically install the approved internal root CA certificate on **all internal laptops** and relevant internal clients, using MDM/configuration profiles on macOS, Group Policy on Windows, or equivalent managed trust-store policies. Distribute only the public certificate, verify its provenance, and plan renewal, rotation, and removal centrally. Do not deploy this lab CA organization-wide without IT approval. Pod trust and laptop trust are separate: Kubernetes Replicator synchronizes Kubernetes objects; it does not install trust on laptops.
 
 ### Edit the inventory; run the playbook
 
@@ -270,5 +279,5 @@ After the playbook completes, you should be able to access the Headlamp and Long
 
 ## References
 
-References: [cert-manager CA issuers](https://cert-manager.io/docs/configuration/ca/), [Reflector automatic reflection](https://github.com/emberstack/kubernetes-reflector#usage), [K3s HelmChartConfig customization](https://docs.k3s.io/add-ons/helm#customizing-packaged-components-with-helmchartconfig), [Traefik TLSStore](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/crd/tls/tlsstore/), and [Traefik entrypoints](https://doc.traefik.io/traefik/reference/install-configuration/entrypoints/).
+References: [cert-manager CA issuers](https://cert-manager.io/docs/configuration/ca/), [Kubernetes Replicator push replication](https://github.com/mittwald/kubernetes-replicator#push-based-replication), [K3s HelmChartConfig customization](https://docs.k3s.io/add-ons/helm#customizing-packaged-components-with-helmchartconfig), [Traefik TLSStore](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes-crd/tls/tlsstore/), and [Traefik entrypoints](https://doc.traefik.io/traefik/reference/install-configuration/entrypoints/).
 

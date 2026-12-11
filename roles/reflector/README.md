@@ -4,10 +4,19 @@ Install Emberstack Reflector as release `reflector` in `default`. Reflector can
 replicate annotated Secrets and ConfigMaps across namespaces. See
 [defaults](defaults/main.yml) and [argument specifications](meta/argument_specs.yml).
 
+## Deprecation
+
+This role is deprecated in favor of the
+[Kubernetes Replicator role](../replicator/README.md) for new deployments.
+The Cert-Manager role now uses Replicator annotations for CA Secret distribution
+and no longer requires Reflector. Existing resources using Reflector-specific
+annotations still require this role until they are migrated.
+
 ## Inputs and requirements
 
 | Variable | Type | Default | Purpose |
 | --- | --- | --- | --- |
+| `install_emberstack_kubernetes_secrets_reflector` | bool | `true` | Skip all installation tasks when false. |
 | `emberstack_kubernetes_secrets_reflector_helm_chart_version` | str | (see defaults/main.yml) | Reflector chart version. |
 | `emberstack_kubernetes_secrets_reflector_helm_extra_args` | list of str | (see defaults/main.yml) | Arguments passed to Helm. |
 

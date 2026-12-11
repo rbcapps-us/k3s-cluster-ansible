@@ -1,0 +1,14 @@
+argument_specs:
+  main:
+    short_description: "Install or upgrade the Mittwald Kubernetes Replicator"
+    options:
+      mittwald_kubernetes_replicator_install:
+        description: 'Whether to install the Mittwald Kubernetes Replicator'
+        type: bool
+      mittwald_kubernetes_replicator_helm_chart_version:
+        description: 'The version of the Mittwald Kubernetes Replicator helm chart to install'
+        type: str
+      mittwald_kubernetes_replicator_helm_extra_args:
+        description: 'List of extra arguments to pass to Helm when installing the Mittwald Kubernetes Replicator chart'
+        type: list
+        elements: str
