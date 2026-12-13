@@ -16,7 +16,7 @@ annotations still require this role until they are migrated.
 
 | Variable | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `install_emberstack_kubernetes_secrets_reflector` | bool | `true` | Skip all installation tasks when false. |
+| `install_emberstack_kubernetes_secrets_reflector` | bool | `true` | When false, uninstall Emberstack Reflector if it was preiously installed. |
 | `emberstack_kubernetes_secrets_reflector_helm_chart_version` | str | (see defaults/main.yml) | Reflector chart version. |
 | `emberstack_kubernetes_secrets_reflector_helm_extra_args` | list of str | (see defaults/main.yml) | Arguments passed to Helm. |
 
